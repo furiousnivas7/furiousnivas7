@@ -1,4 +1,4 @@
-# 👋 Hi, I’m @furiousnivas7
+# 👋 Hi, I’m @Nivash sharma
 
 - Intern software engineer @Eureka innovations
 - Passionate about technology and leadership.
