@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="240" viewBox="0 0 412 240">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#f0f6fc} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace} .s{fill:#9aa5b1} .a{fill:#3ddc97}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="4.5" y="4.5" width="403" height="231" rx="14" fill="#11161d" stroke="#2b333d"/>
+<text x="28" y="58"><tspan font-size="32" font-weight="700" class="a" letter-spacing="-.5">0.948</tspan><tspan dx="10" font-size="14.5" class="s">ROC AUC on 138k samples</tspan></text>
+<path d="M372 34h10v10M382 34l-13 13" fill="none" stroke="#9aa5b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="98" font-size="20" font-weight="650" class="" >Smartphone Addiction Predictor</text>
+<text x="28" y="126" font-size="15" font-weight="400" class="s" >Full-stack ML app that compares XGBoost,</text>
+<text x="28" y="148" font-size="15" font-weight="400" class="s" >CatBoost and Random Forest on every</text>
+<text x="28" y="170" font-size="15" font-weight="400" class="s" >prediction.</text>
+<rect x="28" y="195" width="58" height="25" rx="7" fill="#1c242d"/><text x="57.0" y="212" font-size="12.5" font-weight="400" class="m s" text-anchor="middle">React</text><rect x="94" y="195" width="58" height="25" rx="7" fill="#1c242d"/><text x="123.0" y="212" font-size="12.5" font-weight="400" class="m s" text-anchor="middle">Flask</text><rect x="160" y="195" width="73" height="25" rx="7" fill="#1c242d"/><text x="196.5" y="212" font-size="12.5" font-weight="400" class="m s" text-anchor="middle">XGBoost</text>
+</svg>

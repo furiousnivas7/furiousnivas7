@@ -9,25 +9,33 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 THEMES = {
-    "dark": dict(bg="#11161d", line="#2b333d", text="#f0f6fc", muted="#9aa5b1", accent="#3ddc97", chip="#1c242d"),
-    "light": dict(bg="#ffffff", line="#d1d9e0", text="#1f2328", muted="#59636e", accent="#0a7f55", chip="#eff3f6"),
+    "dark": dict(bg="#11161d", line="#2b333d", text="#f0f6fc", muted="#9aa5b1", accent="#3ddc97", chip="#1c242d", bar="#2a5f4a"),
+    "light": dict(bg="#ffffff", line="#d1d9e0", text="#1f2328", muted="#59636e", accent="#0a7f55", chip="#eff3f6", bar="#a9d8c5"),
 }
 
-ABOUT = [
-    ("role", "Software Engineering Intern"),
-    ("at", "Eureka Innovations"),
-    ("study", "Physical Science with ICT"),
-    ("uni", "Sri Jayewardenepura"),
-    ("speaks", "Tamil, Sinhala, English"),
-]
-NOW = ("ProofPay", ["Milestone payments for freelancers and", "clients. The backend runs on PayPal Sandbox;", "AI requirement checks come next."],
-       ["FastAPI", "SQLAlchemy", "PayPal"], "PayPal AI Hackathon 2026")
-PROJECTS = {
-    "distributed": ("py-distributed-compute", ["MapReduce engine built from scratch, with a", "custom TCP RPC protocol, worker heartbeats", "and automatic task retries."], ["Python", "asyncio", "TCP"]),
-    "veritas": ("veritas-ai", ["Experimental document intelligence. The goal:", "trace every claim to its source and flag", "contradictions between documents."], ["Python", "Docling", "Ollama"]),
-    "feedback": ("Multilingual Feedback Analyzer", ["Feedback analytics API for Tamil, Sinhala,", "English, and code-mixed Singlish and", "Tanglish."], ["TypeScript", "Express", "Gemini"]),
-    "payirbot": ("payirbot-ai", ["Plant disease detection for a field robot,", "from MobileNetV2 training to TensorFlow", "Lite export."], ["TensorFlow", "TFLite", "Streamlit"]),
+NAME = "Nivash Sharma"
+ROLE = "Software Engineering Intern, Eureka Innovations"
+PITCH = ["I build backend systems and applied AI,", "and I measure how well they work."]
+
+# name: (figure, what it measures, title, description lines, tags)
+CARDS = {
+    "distributed": ("7.8×", "throughput, 1 to 8 workers", "py-distributed-compute",
+                    ["MapReduce engine built from scratch: custom", "TCP RPC protocol, heartbeats and automatic", "retries. Backed by 629 tests."], ["Python", "asyncio", "TCP"]),
+    "veritas": ("581", "automated tests", "veritas-ai",
+                ["Turns PDF, Word and Excel files into", "structured claims, each linked to the exact", "source it came from."], ["Python", "Docling", "Ollama"]),
+    "proofpay": ("PayPal", "AI Hackathon 2026", "ProofPay",
+                 ["Milestone payments for freelancers, with", "retry-safe PayPal orders and verified,", "de-duplicated webhooks."], ["FastAPI", "SQLAlchemy", "PayPal"]),
+    "predictor": ("0.948", "ROC AUC on 138k samples", "Smartphone Addiction Predictor",
+                  ["Full-stack ML app that compares XGBoost,", "CatBoost and Random Forest on every", "prediction."], ["React", "Flask", "XGBoost"]),
+    "pricepulse": ("90%", "minimum test coverage", "price-pulse",
+                   ["Multi-store price tracker with scheduled", "checks, price-drop alerts and a Docker", "deployment."], ["Python", "Docker", "Streamlit"]),
+    "feedback": ("5", "language varieties", "Multilingual Feedback Analyzer",
+                 ["Feedback analytics API for Tamil, Sinhala,", "English, and code-mixed Singlish and", "Tanglish."], ["TypeScript", "Express", "Gemini"]),
+    "payirbot": ("237", "automated tests", "payirbot-ai",
+                 ["Plant disease detection for a field robot,", "from MobileNetV2 training to TensorFlow", "Lite on a Raspberry Pi."], ["TensorFlow", "TFLite", "OpenCV"]),
 }
+# Source: py-distributed-compute/docs/performance_baseline.md
+THROUGHPUT = [("1", 88.8), ("2", 176.8), ("4", 349.8), ("8", 691.0)]
 
 
 def svg(w, h, t, body, css=""):
@@ -58,15 +66,16 @@ def chips(items, y, t):
 
 
 def hero(t):
-    mx, my = 578, 140
-    workers = [(744, 56), (744, 112), (744, 168), (744, 224)]
+    mx, my = 610, 140
+    workers = [(760, y) for y in (56, 112, 168, 224)]
     parts = [
-        text(44, 118, "Nivash Sharma", 58, weight=700, extra='letter-spacing="-1.5"'),
-        text(46, 160, "I build AI applications, backend APIs", 22, "s"),
-        text(46, 190, "and distributed systems.", 22, "s"),
+        text(44, 108, NAME, 60, weight=700, extra='letter-spacing="-1.5"'),
+        text(46, 146, ROLE, 20, "a", 600),
+        text(46, 192, PITCH[0], 22, "s"),
+        text(46, 222, PITCH[1], 22, "s"),
     ]
     for i, (x, y) in enumerate(workers):
-        d = f"M{mx} {my} C{mx + 80} {my} {x - 90} {y} {x} {y}"
+        d = f"M{mx} {my} C{mx + 80} {my} {x - 80} {y} {x} {y}"
         parts.append(f'<path d="{d}" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>')
         parts.append(f'<path d="{d}" pathLength="100" class="p" style="animation-delay:{-i * .7}s"/>')
     for x, y in workers:
@@ -78,30 +87,34 @@ def hero(t):
     return svg(828, 280, t, "\n".join(parts), css)
 
 
-def about(t):
-    rows = [text(28, 46, "$ whoami", 16, "m a", 600) + f'<rect x="112" y="32" width="9" height="18" class="a c"/>']
-    for i, (k, v) in enumerate(ABOUT):
-        rows.append(text(28, 84 + i * 29, k, 14.5, "m s") + text(98, 84 + i * 29, v, 14.5, "m"))
-    return svg(412, 230, t, "\n".join(rows), ".c{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}")
+def card(t, figure, measure, title, lines, tags):
+    parts = [
+        f'<text x="28" y="58"><tspan font-size="32" font-weight="700" class="a" letter-spacing="-.5">{escape(figure)}</tspan>'
+        f'<tspan dx="10" font-size="14.5" class="s">{escape(measure)}</tspan></text>',
+        f'<path d="M372 34h10v10M382 34l-13 13" fill="none" stroke="{t["muted"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        text(28, 98, title, 20, weight=650),
+    ]
+    parts += [text(28, 126 + i * 22, s, 15, "s") for i, s in enumerate(lines)]
+    parts.append(chips(tags, 195, t))
+    return svg(412, 240, t, "\n".join(parts))
 
 
-def card(t, name, lines, tags, label=None):
-    y, parts, css = 48, [], ""
-    if label:
-        parts.append(f'<circle cx="33" cy="41" r="5" class="a d"/>' + text(47, 46, label, 14, "a", 600))
-        css, y = ".d{animation:d 2s ease-in-out infinite}@keyframes d{50%{opacity:.3}}", 82
-    parts.append(text(28, y, name, 20, weight=650))
-    if not label:
-        parts.append(f'<path d="M372 34h10v10M382 34l-13 13" fill="none" stroke="{t["muted"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
-    parts += [text(28, y + 30 + i * 22, s, 15, "s") for i, s in enumerate(lines)]
-    h = 230 if label else 194
-    parts.append(chips(tags, h - 45, t))
-    return svg(412, h, t, "\n".join(parts), css)
+def throughput(t):
+    base, top, peak = 180, 74, max(v for _, v in THROUGHPUT)
+    parts = [text(28, 44, "Tasks per second by worker count", 16, weight=600)]
+    for i, (workers, value) in enumerate(THROUGHPUT):
+        x, h = 44 + i * 86, (base - top) * value / peak
+        fill = t["accent"] if value == peak else t["bar"]
+        parts.append(f'<path d="M{x} {base}v{-h + 5:.1f}q0-5 5-5h48q5 0 5 5v{h - 5:.1f}z" fill="{fill}"/>')
+        parts.append(text(x + 29, round(base - h - 8, 1), f"{value:.0f}", 14.5, "", 600, 'text-anchor="middle"'))
+        parts.append(text(x + 29, base + 20, workers, 13.5, "s", extra='text-anchor="middle"'))
+    parts.append(f'<path d="M28 {base + .5}h356" stroke="{t["line"]}"/>')
+    parts.append(text(28, 222, "Lightweight tasks on one Apple M2 machine", 12.5, "s"))
+    return svg(412, 240, t, "\n".join(parts))
 
 
 OUT.mkdir(exist_ok=True)
 for theme, t in THEMES.items():
-    files = {"hero": hero(t), "about": about(t), "now": card(t, *NOW)}
-    files |= {k: card(t, *v) for k, v in PROJECTS.items()}
+    files = {"hero": hero(t), "throughput": throughput(t)} | {k: card(t, *v) for k, v in CARDS.items()}
     for name, content in files.items():
         (OUT / f"{name}-{theme}.svg").write_text(content, encoding="utf-8")
