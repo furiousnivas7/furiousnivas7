@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="194" viewBox="0 0 412 194">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace} .s{fill:#59636e} .a{fill:#0a7f55}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="4.5" y="4.5" width="403" height="185" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="28" y="48" font-size="20" font-weight="650" class="" >py-distributed-compute</text>
+<path d="M372 34h10v10M382 34l-13 13" fill="none" stroke="#59636e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="78" font-size="15" font-weight="400" class="s" >MapReduce engine built from scratch, with a</text>
+<text x="28" y="100" font-size="15" font-weight="400" class="s" >custom TCP RPC protocol, worker heartbeats</text>
+<text x="28" y="122" font-size="15" font-weight="400" class="s" >and automatic task retries.</text>
+<rect x="28" y="149" width="66" height="25" rx="7" fill="#eff3f6"/><text x="61.0" y="166" font-size="12.5" font-weight="400" class="m s" text-anchor="middle">Python</text><rect x="102" y="149" width="73" height="25" rx="7" fill="#eff3f6"/><text x="138.5" y="166" font-size="12.5" font-weight="400" class="m s" text-anchor="middle">asyncio</text><rect x="183" y="149" width="43" height="25" rx="7" fill="#eff3f6"/><text x="204.5" y="166" font-size="12.5" font-weight="400" class="m s" text-anchor="middle">TCP</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="280" viewBox="0 0 828 280">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace} .s{fill:#59636e} .a{fill:#0a7f55}
+.p{fill:none;stroke:#0a7f55;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 113;animation:f 2.8s linear infinite}@keyframes f{from{stroke-dashoffset:7}to{stroke-dashoffset:-113}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="4.5" y="4.5" width="819" height="271" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="44" y="118" font-size="58" font-weight="700" class="" letter-spacing="-1.5">Nivash Sharma</text>
+<text x="46" y="160" font-size="22" font-weight="400" class="s" >I build AI applications, backend APIs</text>
+<text x="46" y="190" font-size="22" font-weight="400" class="s" >and distributed systems.</text>
+<path d="M578 140 C658 140 654 56 744 56" fill="none" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M578 140 C658 140 654 56 744 56" pathLength="100" class="p" style="animation-delay:0.0s"/>
+<path d="M578 140 C658 140 654 112 744 112" fill="none" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M578 140 C658 140 654 112 744 112" pathLength="100" class="p" style="animation-delay:-0.7s"/>
+<path d="M578 140 C658 140 654 168 744 168" fill="none" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M578 140 C658 140 654 168 744 168" pathLength="100" class="p" style="animation-delay:-1.4s"/>
+<path d="M578 140 C658 140 654 224 744 224" fill="none" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M578 140 C658 140 654 224 744 224" pathLength="100" class="p" style="animation-delay:-2.0999999999999996s"/>
+<rect x="729" y="41" width="30" height="30" rx="8" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/><circle cx="744" cy="56" r="4" fill="#0a7f55"/>
+<rect x="729" y="97" width="30" height="30" rx="8" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/><circle cx="744" cy="112" r="4" fill="#0a7f55"/>
+<rect x="729" y="153" width="30" height="30" rx="8" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/><circle cx="744" cy="168" r="4" fill="#0a7f55"/>
+<rect x="729" y="209" width="30" height="30" rx="8" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/><circle cx="744" cy="224" r="4" fill="#0a7f55"/>
+<rect x="553" y="115" width="50" height="50" rx="13" fill="#0a7f55"/>
+<path d="M571 131l-9 9 9 9M585 131l9 9-9 9" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

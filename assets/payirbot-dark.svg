@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="194" viewBox="0 0 412 194">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#f0f6fc} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace} .s{fill:#9aa5b1} .a{fill:#3ddc97}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="4.5" y="4.5" width="403" height="185" rx="14" fill="#11161d" stroke="#2b333d"/>
+<text x="28" y="48" font-size="20" font-weight="650" class="" >payirbot-ai</text>
+<path d="M372 34h10v10M382 34l-13 13" fill="none" stroke="#9aa5b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="78" font-size="15" font-weight="400" class="s" >Plant disease detection for a field robot,</text>
+<text x="28" y="100" font-size="15" font-weight="400" class="s" >from MobileNetV2 training to TensorFlow</text>
+<text x="28" y="122" font-size="15" font-weight="400" class="s" >Lite export.</text>
+<rect x="28" y="149" width="96" height="25" rx="7" fill="#1c242d"/><text x="76.0" y="166" font-size="12.5" font-weight="400" class="m s" text-anchor="middle">TensorFlow</text><rect x="132" y="149" width="66" height="25" rx="7" fill="#1c242d"/><text x="165.0" y="166" font-size="12.5" font-weight="400" class="m s" text-anchor="middle">TFLite</text><rect x="206" y="149" width="88" height="25" rx="7" fill="#1c242d"/><text x="250.0" y="166" font-size="12.5" font-weight="400" class="m s" text-anchor="middle">Streamlit</text>
+</svg>
