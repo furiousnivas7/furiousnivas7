@@ -1,101 +1,31 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-  <img width="100%" alt="Nivash Sharma. AI Engineering, LLM Systems, Backend. I build LLM systems you can verify, and the backends that run them." src="./assets/hero-light.svg" />
-</picture>
+# Nivash Sharma
 
-**Sri Lanka** · Open to remote opportunities · [LinkedIn](https://www.linkedin.com/in/nivash-sharma) · [Portfolio](https://furiousnivas7.github.io/portfolio/)
+Software engineering intern at Eureka Innovations, Sri Lanka. I'm also studying Physical Science with ICT at the University of Sri Jayewardenepura.
 
-## About
+I mostly write Python. These days I'm working on LLM stuff, and that's where I want to go next: LLM engineering first, then research.
 
-I'm a Software Engineering Intern at **Eureka Innovations** and a Physical Science with ICT undergraduate at the **University of Sri Jayewardenepura**.
+[LinkedIn](https://www.linkedin.com/in/nivash-sharma) · [Portfolio](https://furiousnivas7.github.io/portfolio/) · open to remote work
 
-The problem that interests me most is getting useful work out of language models without having to trust them blindly. I'm building toward a career in LLM engineering and AI research.
+### What I'm working on
 
-## Featured projects
+**[veritas-ai](https://github.com/furiousnivas7/veritas-ai)** pulls claims out of PDFs, Word files and spreadsheets using a small model (qwen3:4b) running on my laptop. Small models make things up, so nothing gets saved unless the quote and the number are actually in the document. In one test the model returned `currency: null` for every claim, even when its own quote said "LKR 7 million", so plain code handles that part now. Search across documents is half done. Finding contradictions between them comes after that.
 
-### [VERITAS AI](https://github.com/furiousnivas7/veritas-ai): document claims you can trace
+**[payirbot-ai](https://github.com/furiousnivas7/payirbot-ai)** is a Raspberry Pi robot that follows a line, stops at each plant, takes a photo and checks the leaf for disease with a TFLite model. It has to ignore walls and hands, so there's a simple leaf colour check before the model runs.
 
-**Problem:** language models invent numbers and sources. That makes them risky for reading reports and contracts.
+**[proofpay](https://github.com/furiousnivas7/proofpay)** is my PayPal AI Hackathon 2026 project: milestone payments for freelancers. The backend works against PayPal Sandbox. The AI part and the UI aren't built yet.
 
-**What I built:** a pipeline that reads PDF, Word and Excel files and extracts claims with a local 4B model. Code then checks every claim against the original text.
+### Other projects
 
-```mermaid
-flowchart LR
-    A["PDF, DOCX, XLSX"] --> B["Docling parser"]
-    B --> C["Text with page and cell locations"]
-    C --> D["Local LLM proposes claims"]
-    D --> E{"Found in the source?"}
-    E -- "yes" --> F["Claim + evidence in SQLite"]
-    E -- "no" --> G["Rejected"]
-```
+- [py-distributed-compute](https://github.com/furiousnivas7/py-distributed-compute): MapReduce in Python with my own TCP protocol. 89 tasks/sec with one worker, 691 with eight, all on one M2 ([numbers](https://github.com/furiousnivas7/py-distributed-compute/blob/main/docs/performance_baseline.md)). No auth or TLS, so don't put it on the internet.
+- [price-pulse](https://github.com/furiousnivas7/price-pulse): tracks product prices and sends an alert when they drop.
+- [Multilingual-Feedback-Analyzer-API](https://github.com/furiousnivas7/Multilingual-Feedback-Analyzer-API): customer feedback in Tamil, Sinhala, English, and the Singlish/Tanglish people really type.
+- [smartphone-addiction-predictor](https://github.com/furiousnivas7/smartphone-addiction-predictor): university ML project, React + Flask + XGBoost.
+- [Ordinal logistic regression](https://logistic-regression-seven.vercel.app): written from scratch, on data from 1,166 students. Previous SGPA mattered far more than anything else.
 
-- **Key decision:** *the model proposes, deterministic code decides.* Evidence is always copied from the document, never from the model's output. ([design record](https://github.com/furiousnivas7/veritas-ai/blob/main/docs/decisions/ADR-002-claim-extraction.md))
-- **Reproducible:** every run stores its prompt version, a hash of the prompt and schema, the model and the seed.
-- **Status:** ingestion, extraction and entity resolution work, with 581 tests. Hybrid retrieval is in progress, and contradiction detection comes after it.
+### Research
 
-`Python` `Ollama` `Qwen3` `Docling` `Pydantic` `SQLAlchemy` `SQLite`
+I have a proposal on rotation-induced selection bias in LLM-driven metaheuristic design. Still at proposal stage.
 
-### [py-distributed-compute](https://github.com/furiousnivas7/py-distributed-compute): MapReduce from scratch
+### Tools
 
-**Problem:** I wanted to understand how distributed systems survive failure, not only use one.
-
-**What I built:** a master-worker engine with its own TCP protocol, heartbeats, scheduling and automatic retries.
-
-- **Result:** throughput grew 7.8×, from 89 to 691 tasks per second, going from 1 to 8 workers on one machine. ([benchmark and method](https://github.com/furiousnivas7/py-distributed-compute/blob/main/docs/performance_baseline.md))
-- **Key decision:** lost workers trigger a retry, but errors in the task itself don't, because running a broken function again won't fix it. ([architecture](https://github.com/furiousnivas7/py-distributed-compute/blob/main/docs/architecture.md))
-- **Tested:** more than 600 tests, including crash and reconnection cases.
-
-`Python` `asyncio` `multiprocessing` `TCP`
-
-### [PayirBot AI](https://github.com/furiousnivas7/payirbot-ai): a rover that inspects plants
-
-**Problem:** checking crops for disease by hand is slow.
-
-**What I built:** a line-following Raspberry Pi robot. It stops at each plant, takes a photo and classifies leaf disease on the device.
-
-- **Key decision:** a quick leaf-colour check rejects walls, hands and dark photos before the model runs.
-- **Safety:** a watchdog stops the motors if the control loop stalls or the dashboard goes quiet.
-- **Model:** MobileNetV2 transfer learning, exported to TensorFlow Lite.
-
-`Python` `C++17` `TensorFlow Lite` `Raspberry Pi` `Streamlit`
-
-### More projects
-
-| Project | What it does | Evidence |
-|:--|:--|:--|
-| [ProofPay](https://github.com/furiousnivas7/proofpay) | Milestone payments for freelancers, for the PayPal AI Hackathon 2026. FastAPI backend with retry-safe payments and verified webhooks | 127 passing tests |
-| [price-pulse](https://github.com/furiousnivas7/price-pulse) | Multi-store price tracker with scheduled checks and price-drop alerts | 529 passing tests, 95% coverage |
-| [Smartphone Addiction Predictor](https://github.com/furiousnivas7/smartphone-addiction-predictor) | Full-stack ML app comparing XGBoost, CatBoost and Random Forest | 0.948 ROC AUC on 138k samples |
-| [Multilingual Feedback Analyzer](https://github.com/furiousnivas7/Multilingual-Feedback-Analyzer-API) | LLM-based feedback analysis for Tamil, Sinhala, English and mixed text | TypeScript API with Gemini |
-
-## Research
-
-- **LLM-driven metaheuristic design** (proposal stage): investigating rotation-induced selection bias when language models design optimisation algorithms.
-- **Ordinal logistic regression from scratch:** a study of what predicts CGPA class for 1,166 students, with the likelihood, gradient and model selection written by hand. ([notebook](https://logistic-regression-seven.vercel.app))
-
-## How I work
-
-- **Write decisions down.** Design records explain what I chose and why.
-- **Test failure, not only success.** Crashes, retries and bad input get their own tests.
-- **Make results repeatable.** Prompts, seeds and benchmark steps are recorded.
-- **Say what doesn't work yet.** My project docs separate what is built from what is planned.
-
-## Technical skills
-
-| Area | Tools |
-|:--|:--|
-| **Languages** | Python, TypeScript, JavaScript, SQL, Java |
-| **LLM engineering** | Ollama, Gemini API, OpenAI API, structured extraction, grounding and validation, prompt versioning |
-| **Machine learning** | scikit-learn, XGBoost, CatBoost, TensorFlow, TensorFlow Lite, OpenCV, pandas |
-| **Backend and data** | FastAPI, Flask, Express, Pydantic, SQLAlchemy, Prisma, PostgreSQL, SQLite |
-| **Tools** | Docker, Git, pytest, Streamlit, Raspberry Pi, Linux |
-
-**Currently exploring:** hybrid retrieval and RAG evaluation, agent workflows with LangGraph, and the Model Context Protocol (MCP).
-
-## Team projects
-
-I have 21 merged pull requests across 5 public team repositories. They include customer and dashboard endpoints for a [repair-shop management API](https://github.com/AllFix2026/Service-Repair-Management-System-Api/pulls?q=is%3Apr+is%3Amerged+author%3Afuriousnivas7).
-
-## Contact
-
-I'm interested in AI engineering, LLM engineering and research roles. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/nivash-sharma).
+Python, TypeScript, SQL, some Java and C++. FastAPI, Flask, Express, SQLAlchemy, Postgres, SQLite, Docker. TensorFlow, scikit-learn, XGBoost, OpenCV, Ollama, Gemini API. Trying out LangGraph and MCP.
